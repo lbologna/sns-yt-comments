@@ -16,7 +16,8 @@
 .editing .snips,.editing .more,.editing .text,.editing .nav,.editing [data-edit]{display:none!important}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);padding:18px 20px;width:min(400px,calc(100vw - 32px))}
 dialog::backdrop{background:#0008}dialog h2{font-size:calc(17px + var(--up));margin:0 0 12px}dialog input:not([type=checkbox]){width:100%}.keep{display:flex;gap:7px;align-items:center;margin-top:10px;font-size:calc(14px + var(--up))}
-dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + var(--up))}dialog div{display:flex;flex-direction:row-reverse;gap:8px;margin-top:8px}</style>
+dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + var(--up))}dialog div{display:flex;flex-direction:row-reverse;gap:8px;margin-top:8px}
+@media(max-width:600px){:root{--up:0px}.ebar input{font-size:16px}}/* phone: 2 px smaller; fields under 16 px make an iPhone zoom in */</style>
 </head>
 <body>
 <aside id="side" aria-label="Elenco dei video"><div class="sh"><b id="sideN"></b><button class="btn" id="sideX" type="button">Chiudi</button></div><ol id="nav"></ol></aside><div id="shade"></div>
