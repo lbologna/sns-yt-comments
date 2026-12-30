@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SNS trascrizioni</title>
+<title>SNS - Trascrizioni YT</title>
 <meta name="claude:search" content="Archivio con ricerca delle trascrizioni dei video, live e short del canale YouTube Scuola Non Scuola. Si cerca con AND, OR, NOT, parentesi, frasi esatte e NEAR; i risultati sono un elenco di barre blu con i passaggi evidenziati. Boolean search over transcripts.">
 <link rel="stylesheet" href="trascrizioni/stile.css">
 <style>:root{--up:2px}/* text 2 px bigger than in the comments page */
@@ -21,9 +21,10 @@ dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + 
 <body>
 <aside id="side" aria-label="Elenco dei video"><div class="sh"><b id="sideN"></b><button class="btn" id="sideX" type="button">Chiudi</button></div><ol id="nav"></ol></aside><div id="shade"></div>
 <header><div class="wrap">
-  <h1>SNS - Trascrizioni video YT</h1>
+  <h1><img src="data:image/jpeg;base64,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" width="40" height="40" alt=""><span><b>SNS</b> <i>-</i> Trascrizioni YT</span></h1>
   <form class="search" id="form" role="search">
-    <input id="q" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Ricerca nelle trascrizioni" aria-describedby="status" placeholder='es. (amore OR gioia) AND paura NOT "crescita personale"'>
+    <input id="q" type="text" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Ricerca nelle trascrizioni" aria-describedby="status" placeholder="es. amore AND gioia">
+    <button type="button" id="helpBtn" aria-haspopup="dialog" aria-label="Come cercare" title="Come cercare"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/><path d="M12 11v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <button class="btn go" type="submit">Cerca</button>
     <button class="btn" type="button" id="clear">Azzera</button>
   </form>
@@ -33,27 +34,28 @@ dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + 
     <label><input type="checkbox" data-kind="short" checked>Short</label>
     <label><input type="checkbox" id="whole" autocomplete="off">Solo parole intere</label>
     <label>Ordina per <select id="sort"><option value="new">data: più recenti</option><option value="old">data: meno recenti</option><option value="hits">occorrenze: dal numero più alto</option><option value="hitsAsc">occorrenze: dal numero più basso</option></select></label>
-    <span class="end"><button class="btn" id="sideBtn" type="button" aria-expanded="false" aria-controls="side">Elenco video</button><a class="btn cm" href="./"><span class="pc">Commenti</span><span class="ph">Vai alla pagina dei commenti</span></a><button class="btn" id="helpBtn" type="button" aria-expanded="false" aria-controls="help" aria-label="Come cercare" title="Come cercare"><span class="pc">Come cercare</span><svg class="ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="7.4" r="1.4" fill="currentColor"/><path d="M12 11v6.2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="btn" id="openAll" type="button">Apri tutti</button><button class="btn" id="closeAll" type="button">Chiudi tutti</button></span>
+    <span class="end"><button class="btn" id="sideBtn" type="button" aria-expanded="false" aria-controls="side">Elenco video</button><button class="btn" id="openAll" type="button">Apri tutti</button><button class="btn" id="closeAll" type="button">Chiudi tutti</button></span>
   </div>
-  <p id="status" role="status">Caricamento delle trascrizioni…</p>
+  <div class="info"><p id="status" role="status">Caricamento delle trascrizioni…</p><a class="cm" href="./">Vai alla pagina dei commenti</a></div>
 </div></header>
 <div class="wrap">
-  <section id="help" hidden aria-label="Come cercare">
-    <table>
-      <tr><td><button>amore AND paura</button></td><td>Entrambe le parole. Lo spazio vale AND: <code>amore paura</code> è lo stesso.</td></tr>
-      <tr><td><button>gioia OR felicità</button></td><td>Almeno una delle due.</td></tr>
-      <tr><td><button>meditazione NOT zen</button></td><td>La prima ma non la seconda. Anche <code>meditazione -zen</code>.</td></tr>
-      <tr><td><button>(amore OR gioia) AND (paura OR rabbia) NOT "ego"</button></td><td>Le parentesi raggruppano, anche una dentro l'altra.</td></tr>
-      <tr><td><button>"qui e ora"</button></td><td>Frase esatta. Tra virgolette le parole sono sempre intere: <code>"dio"</code> non trova «studio».</td></tr>
-      <tr><td><button>silenzio NEAR/10 mente</button></td><td>A non più di 10 parole di distanza, in qualsiasi ordine. Solo <code>NEAR</code> vale 10.</td></tr>
-      <tr><td><button>titolo:risveglio AND testo:buddha</button></td><td>Cerca solo nel titolo o solo nella trascrizione. Vale anche per un gruppo: <code>titolo:(zen OR sufi)</code>.</td></tr>
-      <tr><td><button>"risvegli*"</button></td><td>L'asterisco sta per qualsiasi finale: utile tra virgolette o con «Solo parole intere».</td></tr>
-    </table>
-    <p>Si trovano anche parti di parola: <code>risvegli</code> trova «risveglio» e «risvegliarsi», ma <code>ego</code> trova anche «prego». Per la parola esatta usa le virgolette, <code>"ego"</code>, o spunta «Solo parole intere». Con NOT è importante: <code>NOT ego</code> esclude anche chi dice «prego». Maiuscole e accenti non contano. Precedenza: NOT, NEAR, AND, OR. In italiano, in maiuscolo: <code>E</code>, <code>O</code>, <code>NON</code>, <code>VICINO</code>.</p>
-  </section>
   <main id="list"></main>
   <p id="checked"></p>
 </div>
+<dialog id="help" aria-labelledby="helpT">
+  <header><h2 id="helpT">Come cercare</h2><button type="button" id="helpX" aria-label="Chiudi" title="Chiudi" autofocus>✕</button></header>
+  <dl>
+    <dt><button type="button">amore AND paura</button></dt><dd>restituisce i video che contengono sia la parola &lt;amore&gt; sia la parola &lt;paura&gt;</dd>
+    <dt><button type="button">gioia OR felicità</button></dt><dd>restituisce i video che contengono o la parola &lt;gioia&gt; o la parola &lt;felicità&gt; o entrambe</dd>
+    <dt><button type="button">meditazione NOT zen</button></dt><dd>restituisce i video che contengono la parola &lt;meditazione&gt; e non contengono la parola &lt;zen&gt;</dd>
+    <dt><button type="button">(amore OR gioia) AND (paura OR rabbia) NOT "ego"</button></dt><dd>Le parentesi raggruppano, anche una dentro l'altra.</dd>
+    <dt><button type="button">"qui e ora"</button></dt><dd>Frase esatta. Tra virgolette le parole sono sempre intere: <code>"dio"</code> non trova «studio».</dd>
+    <dt><button type="button">silenzio NEAR/10 mente</button></dt><dd>A non più di 10 parole di distanza, in qualsiasi ordine. Solo <code>NEAR</code> vale 10.</dd>
+    <dt><button type="button">titolo:risveglio AND testo:buddha</button></dt><dd>Cerca solo nel titolo o solo nella trascrizione. Vale anche per un gruppo: <code>titolo:(zen OR sufi)</code>.</dd>
+    <dt><button type="button">"risvegli*"</button></dt><dd>L'asterisco sta per qualsiasi finale: utile tra virgolette o con «Solo parole intere».</dd>
+  </dl>
+  <p>Si trovano anche parti di parola: <code>risvegli</code> trova «risveglio» e «risvegliarsi», ma <code>ego</code> trova anche «prego». Per la parola esatta usa le virgolette, <code>"ego"</code>, o spunta «Solo parole intere». Con NOT è importante: <code>NOT ego</code> esclude anche chi dice «prego». Maiuscole e accenti non contano. Precedenza: NOT, NEAR, AND, OR. In italiano, in maiuscolo: <code>E</code>, <code>O</code>, <code>NON</code>, <code>VICINO</code>.</p>
+</dialog>
 <dialog id="pwd"><form method="dialog"><h2>Password per modificare le trascrizioni</h2><input id="pwdText" type="password" autocomplete="current-password" aria-label="Password" autocapitalize="off"><label class="keep"><input type="checkbox" id="keep">Ricorda su questo computer</label><p role="alert"></p><div><button class="btn go" value="ok">Continua</button><button class="btn" value="no">Annulla</button></div></form></dialog>
 <div id="news" role="status" hidden><span></span><button type="button">Aggiorna</button></div>
 <script src="trascrizioni/ricerca.js"></script>
@@ -139,8 +141,8 @@ $("#form").onsubmit=e=>{e.preventDefault();clearTimeout(tm);only=null;run();scro
 $("#q").oninput=()=>{only=null;later()};
 $("#clear").onclick=()=>{only=null;$("#q").value="";clearTimeout(tm);run();$("#q").focus()};
 document.querySelectorAll("[data-kind],#whole,#sort").forEach(x=>x.onchange=()=>{only=null;run()});
-$("#helpBtn").onclick=()=>{const h=$("#help");h.hidden=!h.hidden;$("#helpBtn").setAttribute("aria-expanded",!h.hidden);if(!h.hidden)scrollTo(0,0)};
-$("#help").onclick=e=>{const b=e.target.closest("button");if(b){$("#q").value=b.textContent;only=null;run()}};
+$("#helpBtn").onclick=()=>$("#help").showModal();
+$("#help").onclick=e=>{const b=e.target.closest("dt button"),r=e.currentTarget.getBoundingClientRect(),out=e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);if(b){$("#q").value=b.textContent;only=null;run()}if(b||out||e.target.closest("#helpX"))$("#help").close()};
 $("#openAll").onclick=()=>{io.disconnect();renderMore(true);document.querySelectorAll(".item").forEach(x=>toggle(x,true))};
 $("#closeAll").onclick=()=>document.querySelectorAll(".item").forEach(x=>toggle(x,false));
 list.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="moreRes"){io.disconnect();return renderMore()}
@@ -250,7 +252,7 @@ function side(open){document.body.classList.toggle("side",open);$("#sideBtn").se
 const DF=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),day=d=>DF.format(new Date(d)); // 23 dic 2026
 function drawNav(){let y="";const byDate=/^(new|old)$/.test($("#sort").value);
   nav.innerHTML=res.map((r,i)=>{const d=r.d,n=r.h.length+r.ht.length,k=d.date.slice(0,4),h=byDate&&k!==y?`<li class="y">${y=k}</li>`:"";
-    return h+`<li${d.text?"":' class="no"'}><button type="button" data-n="${i}" title="${esc(d.title+" · "+d.date)}"><span>${esc(short(d.title))}<small>${day(d.date)}</small></span>${n?`<i>${num(n)}</i>`:""}</button></li>`}).join("");
+    return h+`<li${d.text?"":' class="no"'}><button type="button" data-n="${i}" title="${esc(d.title+" · "+d.date)}"><span>${esc(short(d.title))}<small>${day(d.date)} · ${KIND[d.kind]}</small></span>${n?`<i>${num(n)}</i>`:""}</button></li>`}).join("");
   navB=[...nav.querySelectorAll("button")];navOn=pin=-1;nav.scrollTop=0;$("#sideN").textContent=`${res.length} video`;follow()}
 function follow(){ // evidenzia il video che si sta guardando
   const it=list.querySelectorAll(".item");if(!it.length||!navB.length)return;
