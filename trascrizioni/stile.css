@@ -8,6 +8,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--cur);outline-offset:1px}
+h1{margin:0 0 8px;font-size:calc(19px + var(--up,0px));line-height:1.3;font-weight:700}
 .search{display:flex;gap:6px}
 #q{flex:1;min-width:0;padding:9px 12px;border:1px solid var(--mut);border-radius:8px;background:var(--bg)}
 #q.bad{border-color:var(--err)}
@@ -36,6 +37,10 @@ main{padding-top:14px;padding-bottom:60px}
 .bar:hover{background:var(--barh)}
 /* the title of an open transcript stays in view while its text scrolls */
 .bar[aria-expanded=true]{position:sticky;top:calc(var(--top,0px) + 6px);z-index:3;box-shadow:0 -8px 0 var(--bg),0 4px 10px #0003}
+.bar{position:relative}.bar small{padding-right:72px}
+.ht{display:block;font-size:calc(12px + var(--up,0px));font-weight:400;opacity:.92}
+.kind{position:absolute;right:10px;bottom:10px;padding:1px 9px;border-radius:6px;background:#093b8a;color:#fff;font-size:calc(12px + var(--up,0px));font-weight:600;line-height:1.5}
+.kind.live{background:#6bb8ff;color:#04214f}.kind.short{background:#d3e9ff;color:#04214f}
 .bar.none{background:var(--gray)}
 .bar small{display:block;font-weight:400;font-size:calc(13px + var(--up,0px));opacity:.92}
 .ww{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:2px}
@@ -45,6 +50,8 @@ main{padding-top:14px;padding-bottom:60px}
 .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:calc(13.5px + var(--up,0px));color:var(--mut)}
 .acts .c{color:var(--ok);font-weight:600}
 .acts .nav{margin-left:auto;display:flex;gap:6px;align-items:center;font-variant-numeric:tabular-nums}
+.cura{order:2;margin-left:auto;padding:1px 9px;font-size:calc(12px + var(--up,0px));line-height:1.5;border-radius:6px;background:var(--gray);color:#fff;font-weight:600;overflow-wrap:anywhere}
+.cura.yes{background:#157347}.acts .nav{order:1}.item:not(.editing) .nav~.cura{margin-left:6px}
 .snips{margin:8px 0 0;padding:0;list-style:none}
 .snips li{margin:0 0 4px;font-size:calc(15px + var(--up,0px))}
 .snips button{display:block;width:100%;border:0;background:none;text-align:left;padding:5px 8px;border-radius:6px;line-height:1.5}
@@ -87,3 +94,8 @@ mark{scroll-margin-top:calc(var(--hh,140px) + 60px)}
 @media(min-width:860px){body.side{padding-left:clamp(236px,25vw,330px)}}
 @media(max-width:859px){#side{--w:min(86vw,340px);box-shadow:4px 0 20px #0005}.side #shade{display:block;position:fixed;inset:0;z-index:7;background:#0007}}
 @media(max-width:600px){header{position:static}:root{--hh:10px!important;--top:0px!important}.tools .end{margin-left:0}#help td{display:block;width:100%!important;border:0;padding:2px 0}#help td+td{border-bottom:1px solid var(--line);padding-bottom:8px}}
+/* phone: search field on its own row, info icon beside the title, link to the comments */
+.ph,.ic{display:none}
+@media(max-width:600px){header .wrap{position:relative}h1{padding-right:46px}h1~.search{flex-wrap:wrap}h1~.search #q{flex:1 0 100%}h1~.search .btn{flex:1;padding:8px 16px}h1~.tools .pc{display:none}h1~.tools .ph{display:inline}h1~.tools .btn{padding:5px 9px}
+h1~.tools #helpBtn{position:absolute;top:-6px;right:8px;width:44px;height:44px;padding:0;border:0;background:none;color:var(--link);display:grid;place-items:center}h1~.tools .ic{display:block}
+h1~.tools .cm{order:1;flex:0 0 100%;border:0;background:none;padding:5px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px}}
