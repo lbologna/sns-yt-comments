@@ -35,7 +35,6 @@ dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + 
     <label><input type="checkbox" data-kind="short" checked>Short</label>
     <label><input type="checkbox" id="whole" autocomplete="off">Solo parole intere</label>
     <label>Ordina per <select id="sort" autocomplete="off"><option value="hits" selected>occorrenze: dal numero più alto</option><option value="hitsAsc">occorrenze: dal numero più basso</option><option value="new">data: più recenti</option><option value="old">data: meno recenti</option></select></label>
-    <span class="end"><button class="btn" id="openAll" type="button">Apri tutti</button><button class="btn" id="closeAll" type="button">Chiudi tutti</button></span>
   </div>
   <div class="info"><p id="status" role="status">Caricamento delle trascrizioni…</p><a class="cm" href="./">Vai alla pagina dei commenti</a></div>
 </div></header>
@@ -43,6 +42,8 @@ dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + 
   <main id="list"></main>
   <p id="checked"></p>
 </div>
+<svg hidden width="0" height="0" aria-hidden="true"><symbol id="i-yt" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></symbol><symbol id="i-link" viewBox="0 0 16 16"><path d="M4.715 6.542 3.343 7.914a3 3 0 1 0 4.243 4.243l1.828-1.829A3 3 0 0 0 8.586 5.5L8 6.086a1 1 0 0 0-.154.199 2 2 0 0 1 .861 3.337L6.88 11.45a2 2 0 1 1-2.83-2.83l.793-.792a4 4 0 0 1-.128-1.287z"/><path d="M6.586 4.672A3 3 0 0 0 7.414 9.5l.775-.776a2 2 0 0 1-.896-3.346L9.12 3.55a2 2 0 1 1 2.83 2.83l-.793.792c.112.42.155.855.128 1.287l1.372-1.372a3 3 0 1 0-4.243-4.243z"/></symbol><symbol id="i-pen" viewBox="0 0 16 16"><path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/></symbol></svg><!-- icons: Bootstrap Icons, MIT -->
+<div id="fl"><button type="button" id="goUp" aria-label="Vai all'inizio" title="Vai all'inizio"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 19V5M5.500 11.500 12 5l6.500 6.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="goDown" aria-label="Vai alla fine" title="Vai alla fine"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 5v14M5.500 12.500 12 19l6.500-6.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <dialog id="help" aria-labelledby="helpT">
   <header><h2 id="helpT">Come cercare</h2><button type="button" id="helpX" aria-label="Chiudi" title="Chiudi" autofocus>✕</button></header>
   <dl>
@@ -85,8 +86,8 @@ function snipHtml(r,from,to){return snippets(r).slice(from,to).map(x=>`<li><butt
 function titleHtml(t,H){let o="",g="",i=0;for(const m of t.matchAll(/(?:# ?(?=\d*[^\d\s#])[^\s#]+\s*)+/g)){const e=m.index+m[0].length;if(e<t.length&&m[0].split("#").length<3)continue;o+=hl(t,i,m.index,H);g+=hl(t,m.index,e,H);i=e}return o+hl(t,i,t.length,H)+(g&&`<span class="ht">${g}</span>`)}
 const KIND={video:"Video",live:"Live",short:"Short"};
 function itemHtml(r,i){const d=r.d,c=r.h.length,S=c?snippets(r).length:0;
-  return`<article class="item" data-i="${i}"><button type="button" class="bar${d.text?"":" none"}" aria-expanded="false">${d.added&&Date.now()-Date.parse(d.added)<7*864e5?'<span class="new">Nuova</span>':""}${titleHtml(d.title,r.ht)}<small>${d.date}${d.lang==="en"?" · in inglese":""}${d.text?` · ~${d.dur} min.`:" · nessuna trascrizione"} · #${d.n}${c+r.ht.length?`<span class="tot"><b>${c+r.ht.length} ${c+r.ht.length===1?"occorrenza":"occorrenze"}</b>${r.ht.length?` (${r.ht.length} nel titolo)`:""}</span>`:""}${c+r.ht.length&&r.w.length>1?`<span class="ww">${r.w.map(([l,n],i)=>`<span><mark class="k${i%8}">${esc(l)}</mark> <b>${num(n)}</b></span>`).join("")}</span>`:""}</small><span class="kind ${d.kind}">${KIND[d.kind]}</span></button>
-<div class="acts"><a class="btn" href="${yt(d)}" target="_blank" rel="noopener">Apri il video</a><button type="button" class="btn" data-copy>Copia link</button><button type="button" class="btn" data-edit>Modifica</button>${waiting(d)}${c?`<span class="nav"><button type="button" class="btn" data-step="-1" aria-label="Occorrenza precedente">◀</button><span class="cnt">${c} nel testo</span><button type="button" class="btn" data-step="1" aria-label="Occorrenza successiva">▶</button></span>`:""}${d.text?(d.by?`<span class="cura yes">Curata da ${esc(d.by)}</span>`:'<span class="cura">Non curata</span>'):""}</div>
+  return`<article class="item" data-i="${i}"><div class="head"><button type="button" class="bar${d.text?"":" none"}" aria-expanded="false">${d.added&&Date.now()-Date.parse(d.added)<7*864e5?'<span class="new">Nuova</span>':""}${titleHtml(d.title,r.ht)}<small>${d.date}${d.lang==="en"?" · in inglese":""}${d.text?` · ~${d.dur} min.`:" · nessuna trascrizione"} · #${d.n}${c+r.ht.length?`<span class="tot"><b>${c+r.ht.length} ${c+r.ht.length===1?"occorrenza":"occorrenze"}</b>${r.ht.length?` (${r.ht.length} nel titolo)`:""}</span>`:""}${c+r.ht.length&&r.w.length>1?`<span class="ww">${r.w.map(([l,n],i)=>`<span><mark class="k${i%8}">${esc(l)}</mark> <b>${num(n)}</b></span>`).join("")}</span>`:""}</small><span class="kind ${d.kind}">${KIND[d.kind]}</span></button>
+<div class="b3"><a class="btn" href="${yt(d)}" target="_blank" rel="noopener"><svg class="i yt" aria-hidden="true"><use href="#i-yt"/></svg>Apri il video</a><button type="button" class="btn" data-copy><svg class="i" aria-hidden="true"><use href="#i-link"/></svg><span>Copia link</span></button><button type="button" class="btn" data-edit><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>Modifica</button></div><div class="acts">${waiting(d)}${c?`<span class="nav"><button type="button" class="btn" data-step="-1" aria-label="Occorrenza precedente">◀</button><span class="cnt">${c} nel testo</span><button type="button" class="btn" data-step="1" aria-label="Occorrenza successiva">▶</button></span>`:""}${d.text?(d.by?`<span class="cura yes">Curata da ${esc(d.by)}</span>`:'<span class="cura">Non curata</span>'):""}</div></div>
 ${S?`<ul class="snips">${snipHtml(r,0,3)}</ul>${S>3?`<button type="button" class="more">Mostra altri ${S-3} passaggi</button>`:""}`:""}</article>`}
 function textHtml(r){const d=r.d,s=d.text;let o="";const M=d.m.length?d.m:[[0,0]];
   M.forEach(([a,min],k)=>{const b=k+1<M.length?M[k+1][0]:s.length;o+=`<h3><a href="${yt(d,min)}" target="_blank" rel="noopener">Min. ${min}</a></h3>`;
@@ -98,11 +99,12 @@ function toggle(el,open){if(el.classList.contains("editing"))return;const r=res[
   const sn=el.querySelector(".snips"),mo=el.querySelector(".more");if(sn)sn.hidden=open;if(mo)mo.hidden=open}
 function go(el,k){const r=res[+el.dataset.i],n=r.h.length;k=(k+n)%n;r.cur=k;toggle(el,true);
   el.querySelectorAll("mark.cur").forEach(m=>m.classList.remove("cur"));
-  const m=el.querySelector(`.text mark[data-h="${k}"]`);if(m){m.classList.add("cur");m.scrollIntoView({block:"center"});requestAnimationFrame(()=>m.scrollIntoView({block:"center"}))}
+  const m=el.querySelector(`.text mark[data-h="${k}"]`);if(m){m.classList.add("cur");// a metà dello spazio libero sotto il titolo fermo in alto
+    const put=()=>{m.scrollIntoView({block:"center"});const b=Math.max(0,el.querySelector(".head").getBoundingClientRect().bottom),q=m.getBoundingClientRect();scrollBy(0,q.top-(b+innerHeight-q.height)/2)};put();requestAnimationFrame(put)}
   el.querySelector(".cnt").textContent=`${k+1} di ${n}`}
 async function copyLink(b,url){let ok=true;
   try{await navigator.clipboard.writeText(url)}catch(_){const t=document.createElement("textarea");t.value=url;t.style.cssText="position:fixed;opacity:0";document.body.append(t);t.select();try{ok=document.execCommand("copy")}catch(_){ok=false}t.remove()}
-  b.textContent=ok?"Copiato":"Copia non riuscita";clearTimeout(b._t);b._t=setTimeout(()=>b.textContent="Copia link",1800)}
+  const t=b.querySelector("span");t.textContent=ok?"Copiato":"Non riuscita";clearTimeout(b._t);b._t=setTimeout(()=>t.textContent="Copia link",1800)}
 const list=$("#list");
 function renderMore(all){const from=limit;limit=all?res.length:Math.min(res.length,limit+PAGE);$("#moreRes")?.remove();
   list.insertAdjacentHTML("beforeend",res.slice(from,limit).map((r,i)=>itemHtml(r,from+i)).join("")+(limit<res.length?`<button type="button" class="btn" id="moreRes">Mostra altri risultati (${res.length-limit})</button>`:""));
@@ -144,8 +146,6 @@ $("#clear").onclick=()=>{only=null;$("#q").value="";clearTimeout(tm);run();$("#q
 document.querySelectorAll("[data-kind],#whole,#sort").forEach(x=>x.onchange=()=>{only=null;run()});
 $("#helpBtn").onclick=()=>$("#help").showModal();
 $("#help").onclick=e=>{const b=e.target.closest("dt button"),r=e.currentTarget.getBoundingClientRect(),out=e.detail&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom);if(b){$("#q").value=b.textContent;only=null;run()}if(b||out||e.target.closest("#helpX"))$("#help").close()};
-$("#openAll").onclick=()=>{io.disconnect();renderMore(true);document.querySelectorAll(".item").forEach(x=>toggle(x,true))};
-$("#closeAll").onclick=()=>document.querySelectorAll(".item").forEach(x=>toggle(x,false));
 list.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="moreRes"){io.disconnect();return renderMore()}
   const el=b.closest(".item");if(!el)return;const r=res[+el.dataset.i];
   if(b.classList.contains("bar")){const cut=b.getBoundingClientRect().top>el.getBoundingClientRect().top+2;toggle(el);if(cut)el.scrollIntoView()} // chiusa mentre era fissa in alto: torna al suo titolo
@@ -264,7 +264,9 @@ function follow(){ // evidenzia il video che si sta guardando
   const c=navB[a];c.parentNode.classList.add("on");c.setAttribute("aria-current","true");
   if(!nav.matches(":hover")){const p=nav.getBoundingClientRect(),q=c.getBoundingClientRect();if(q.top<p.top+30||q.bottom>p.bottom-60)nav.scrollTop+=q.top-p.top-p.height/3}}
 for(const t of["wheel","touchmove","keydown","pointerdown"])addEventListener(t,e=>{if(!nav.contains(e.target))pin=-1},{passive:true});
-let raf=0;addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow()})},{passive:true});
+let raf=0;addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;follow();$("#fl").classList.toggle("on",scrollY>80)})},{passive:true});
+$("#goUp").onclick=()=>scrollTo(0,0);
+$("#goDown").onclick=()=>{io.disconnect();renderMore(true);const end=()=>scrollTo(0,document.documentElement.scrollHeight);end();requestAnimationFrame(()=>{end();requestAnimationFrame(end)})};
 nav.onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.n;
   pin=i;if(i>=limit){io.disconnect();while(limit<=i)renderMore()}
   if(!WIDE.matches)side(false);const el=list.querySelector(`.item[data-i="${i}"]`);el.scrollIntoView();requestAnimationFrame(()=>{el.scrollIntoView();el.querySelector(".bar").focus({preventScroll:true})})};
