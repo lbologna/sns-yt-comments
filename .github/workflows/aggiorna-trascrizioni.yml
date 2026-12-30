@@ -1,0 +1,35 @@
+name: Aggiorna trascrizioni
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: aggiorna-trascrizioni
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240 # new transcripts are read 15 minutes apart
+    defaults:
+      run:
+        working-directory: trascrizioni/updater
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Check the channel
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          node aggiorna.mjs --push
+      - name: Rebuild the site # commits made by a workflow do not do it on their own
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi

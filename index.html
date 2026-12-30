@@ -235,10 +235,11 @@
       let timeVideoPublished = timeText(currentTime, videoPublishedAt);
       let linkToAppPre = "intent://m.youtube.com/watch?v=";
       let linkToAppPost = "&feature=mweb_c3_open_app&itc_campaign=mweb_c3_open_app&redirect_app_store_ios=1&app=desktop#Intent;package=com.google.android.youtube;scheme=vnd.youtube;launchFlags=268435456;end"
-      let linkToApp = linkToAppPre + videoID + linkToAppPost;
+      let commentLink = "&lc=" + element["id"]; // opens the video at this comment
+      let linkToApp = linkToAppPre + videoID + commentLink + linkToAppPost;
       let replies = element["snippet"]["totalReplyCount"];
       let linkForApp = "window.open('" + linkToApp + "')";
-      let linkForPage = 'https://www.youtube.com/watch?v=' + videoID;
+      let linkForPage = 'https://www.youtube.com/watch?v=' + videoID + commentLink;
 
       let videoDetailsDiv = document.createElement("div");
       videoDetailsDiv.classList.add("col-12")

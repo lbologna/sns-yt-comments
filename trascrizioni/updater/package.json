@@ -1,0 +1,8 @@
+{
+  "name": "sns-trascrizioni-updater",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "check": "node aggiorna.mjs", "push": "node aggiorna.mjs --push" },
+  "dependencies": { "playwright": "1.66.1" }
+}

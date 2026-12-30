@@ -1,0 +1,34 @@
+name: Correzioni
+on:
+  schedule:
+    - cron: "8-59/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["trascrizioni/data/curate/**"]
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+concurrency: correzioni
+jobs:
+  correzioni:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Git name
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "before=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Publish the accepted corrections
+        run: |
+          node trascrizioni/updater/correzioni.mjs applica
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+      - name: Propose the new ones
+        run: node trascrizioni/updater/correzioni.mjs proponi
