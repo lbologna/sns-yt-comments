@@ -9,7 +9,7 @@
 | `chiave.html` | Locks the mailbox key with a password and creates `correzioni.json` |
 | `updater/` | Reads new transcripts from YouTube and handles the corrections (Node.js) |
 | `../.github/workflows/aggiorna-trascrizioni.yml` | Looks for new videos every 3 hours |
-| `../.github/workflows/correzioni.yml` | Turns corrections into pull requests every 15 minutes, and publishes the accepted ones |
+| `../.github/workflows/correzioni.yml` | Turns corrections into pull requests every 3 hours, and publishes the accepted ones |
 
 ## 1. Try the check for new videos
 
