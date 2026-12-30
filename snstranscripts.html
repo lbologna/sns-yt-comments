@@ -34,7 +34,7 @@ dialog p{margin:8px 0 0;color:var(--err);min-height:1.5em;font-size:calc(14px + 
     <label><input type="checkbox" data-kind="live" checked>Live</label>
     <label><input type="checkbox" data-kind="short" checked>Short</label>
     <label><input type="checkbox" id="whole" autocomplete="off">Solo parole intere</label>
-    <label>Ordina per <select id="sort"><option value="new">data: più recenti</option><option value="old">data: meno recenti</option><option value="hits">occorrenze: dal numero più alto</option><option value="hitsAsc">occorrenze: dal numero più basso</option></select></label>
+    <label>Ordina per <select id="sort" autocomplete="off"><option value="hits" selected>occorrenze: dal numero più alto</option><option value="hitsAsc">occorrenze: dal numero più basso</option><option value="new">data: più recenti</option><option value="old">data: meno recenti</option></select></label>
     <span class="end"><button class="btn" id="openAll" type="button">Apri tutti</button><button class="btn" id="closeAll" type="button">Chiudi tutti</button></span>
   </div>
   <div class="info"><p id="status" role="status">Caricamento delle trascrizioni…</p><a class="cm" href="./">Vai alla pagina dei commenti</a></div>
@@ -85,7 +85,7 @@ function snipHtml(r,from,to){return snippets(r).slice(from,to).map(x=>`<li><butt
 function titleHtml(t,H){let o="",g="",i=0;for(const m of t.matchAll(/(?:# ?(?=\d*[^\d\s#])[^\s#]+\s*)+/g)){const e=m.index+m[0].length;if(e<t.length&&m[0].split("#").length<3)continue;o+=hl(t,i,m.index,H);g+=hl(t,m.index,e,H);i=e}return o+hl(t,i,t.length,H)+(g&&`<span class="ht">${g}</span>`)}
 const KIND={video:"Video",live:"Live",short:"Short"};
 function itemHtml(r,i){const d=r.d,c=r.h.length,S=c?snippets(r).length:0;
-  return`<article class="item" data-i="${i}"><button type="button" class="bar${d.text?"":" none"}" aria-expanded="false">${d.added&&Date.now()-Date.parse(d.added)<7*864e5?'<span class="new">Nuova</span>':""}${titleHtml(d.title,r.ht)}<small>${d.date}${d.lang==="en"?" · in inglese":""}${d.text?` · ~${d.dur} min.`:" · nessuna trascrizione"} · #${d.n}${c+r.ht.length?` · <b>${c+r.ht.length} ${c+r.ht.length===1?"occorrenza":"occorrenze"}</b>${r.ht.length?` (${r.ht.length} nel titolo)`:""}`:""}${c+r.ht.length&&r.w.length>1?`<span class="ww">${r.w.map(([l,n],i)=>`<span><mark class="k${i%8}">${esc(l)}</mark> <b>${num(n)}</b></span>`).join("")}</span>`:""}</small><span class="kind ${d.kind}">${KIND[d.kind]}</span></button>
+  return`<article class="item" data-i="${i}"><button type="button" class="bar${d.text?"":" none"}" aria-expanded="false">${d.added&&Date.now()-Date.parse(d.added)<7*864e5?'<span class="new">Nuova</span>':""}${titleHtml(d.title,r.ht)}<small>${d.date}${d.lang==="en"?" · in inglese":""}${d.text?` · ~${d.dur} min.`:" · nessuna trascrizione"} · #${d.n}${c+r.ht.length?`<span class="tot"><b>${c+r.ht.length} ${c+r.ht.length===1?"occorrenza":"occorrenze"}</b>${r.ht.length?` (${r.ht.length} nel titolo)`:""}</span>`:""}${c+r.ht.length&&r.w.length>1?`<span class="ww">${r.w.map(([l,n],i)=>`<span><mark class="k${i%8}">${esc(l)}</mark> <b>${num(n)}</b></span>`).join("")}</span>`:""}</small><span class="kind ${d.kind}">${KIND[d.kind]}</span></button>
 <div class="acts"><a class="btn" href="${yt(d)}" target="_blank" rel="noopener">Apri il video</a><button type="button" class="btn" data-copy>Copia link</button><button type="button" class="btn" data-edit>Modifica</button>${waiting(d)}${c?`<span class="nav"><button type="button" class="btn" data-step="-1" aria-label="Occorrenza precedente">◀</button><span class="cnt">${c} nel testo</span><button type="button" class="btn" data-step="1" aria-label="Occorrenza successiva">▶</button></span>`:""}${d.text?(d.by?`<span class="cura yes">Curata da ${esc(d.by)}</span>`:'<span class="cura">Non curata</span>'):""}</div>
 ${S?`<ul class="snips">${snipHtml(r,0,3)}</ul>${S>3?`<button type="button" class="more">Mostra altri ${S-3} passaggi</button>`:""}`:""}</article>`}
 function textHtml(r){const d=r.d,s=d.text;let o="";const M=d.m.length?d.m:[[0,0]];
@@ -129,7 +129,7 @@ function run(){
   const so=$("#sort").value;
   if(so==="old")res.reverse();else if(so!=="new"&&e){const g=so==="hits"?1:-1,n=r=>r.h.length+r.ht.length;res.sort((a,b)=>g*(n(b)-n(a)))}
   const tot=res.reduce((n,r)=>n+r.h.length+r.ht.length,0);
-  st.innerHTML=e?`<b>${res.length}</b> su ${pool.length} · ${num(tot)} ${tot===1?"occorrenza":"occorrenze"} · letta come <code>${esc(show(e))}</code>`:`<b>${pool.length}</b> trascrizioni e titoli${so.startsWith("hits")?" · scrivi una ricerca per ordinarli per occorrenze":""}`;
+  st.innerHTML=e?`<b>${res.length}</b> su ${pool.length} · letta come <code>${esc(show(e))}</code><span class="tot"><b>${num(tot)}</b> ${tot===1?"occorrenza":"occorrenze"}</span>`:`<b>${pool.length}</b> trascrizioni e titoli${so.startsWith("hits")?" · dal più recente":""}`;
   if(e&&res.length&&res[0].w.length>1)st.innerHTML+=`<span class="words">${res[0].w.map(([l],i)=>`<span><mark class="k${i%8}">${esc(l)}</mark> <b>${num(res.reduce((n,r)=>n+r.w[i][1],0))}</b></span>`).join("")}</span>`;
   io.disconnect();list.innerHTML="";limit=0;
   if(res.length)renderMore();else list.innerHTML=`<p id="empty">${kinds.size?"Nessun risultato. Prova con OR al posto di AND, o con una parte di parola, senza virgolette.":"Seleziona almeno un tipo tra Video, Live e Short."}</p>`;
@@ -251,7 +251,7 @@ const WIDE=matchMedia("(min-width:860px)"),nav=$("#nav");let navB=[],navOn=-1,pi
 const short=t=>{const s=t.replace(/#[\p{L}\p{N}_]+/gu,"").replace(/\s*[-–:.]?\s*(con |di )?(Pier Giorgio|Pg|PG) Caselli\s*$/i,"").replace(/\s+/g," ").trim();return/[\p{L}]{2}/u.test(s)?s:t};
 function side(open){document.body.classList.toggle("side",open);$("#sideBtn").setAttribute("aria-expanded",open);if(open){navOn=-1;follow()}}
 const DF=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}),day=d=>DF.format(new Date(d)); // 23 dic 2026
-function drawNav(){let y="";const byDate=/^(new|old)$/.test($("#sort").value);
+function drawNav(){let y="";const byDate=/^(new|old)$/.test($("#sort").value)||!res.some(r=>r.h.length+r.ht.length);
   nav.innerHTML=res.map((r,i)=>{const d=r.d,n=r.h.length+r.ht.length,k=d.date.slice(0,4),h=byDate&&k!==y?`<li class="y">${y=k}</li>`:"";
     return h+`<li${d.text?"":' class="no"'}><button type="button" data-n="${i}" title="${esc(d.title+" · "+d.date)}"><span>${esc(short(d.title))}<small>${day(d.date)} · ${KIND[d.kind]}</small></span>${n?`<i>${num(n)}</i>`:""}</button></li>`}).join("");
   navB=[...nav.querySelectorAll("button")];navOn=pin=-1;nav.scrollTop=0;$("#sideN").textContent=`${res.length} video`;follow()}
