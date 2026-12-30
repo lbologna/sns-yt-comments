@@ -87,6 +87,12 @@ mark{scroll-margin-top:calc(var(--hh,140px) + 60px)}
 @media(min-width:860px){body.side{padding-left:clamp(236px,25vw,330px)}}
 @media(max-width:859px){#side{--w:min(86vw,340px);box-shadow:4px 0 20px #0005}.side #shade{display:block;position:fixed;inset:0;z-index:7;background:#0007}}
 @media(max-width:600px){header{position:static}:root{--hh:10px!important;--top:0px!important}.tools .end{margin-left:0}}
+/* title row: at the far right of the page, menu icon that opens the list of videos */
+.top{margin:0 0 10px;padding-right:40px}.top h1{margin:0}
+#sideBtn{position:absolute;top:10px;right:8px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--fg)}#sideBtn:hover,#sideBtn[aria-expanded=true]{background:var(--soft)}
+/* open all / close all: half of the width each, two light greens */
+.top~.tools .end{flex:1 0 100%;margin:0;flex-wrap:nowrap}.top~.tools .end .btn{flex:1 1 0;text-align:center;color:#0c3d20}
+#openAll{background:#e6f8eb;border-color:#c8e8d2}#openAll:hover{background:#d8f2e0}#closeAll{background:#c5ebd1;border-color:#a5d8b6}#closeAll:hover{background:#b4e2c3}
 /* "Come cercare" window */
 dialog#help{margin:auto;width:min(620px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);padding:0 20px 20px;box-shadow:0 12px 40px #0006}
 dialog#help::backdrop{background:#0008}
@@ -99,8 +105,8 @@ html{scrollbar-gutter:stable}html:has(dialog[open]){overflow:hidden}dialog#help{
 #help p{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);min-height:0;font-size:calc(15px + var(--up,0px));line-height:1.5}#help code{font:calc(14px + var(--up,0px))/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 #help dt button{border:0;border-radius:6px;background:var(--soft);color:var(--link);font-weight:600;padding:4px 10px;text-align:left}#help dt button:hover{text-decoration:underline}
 /* info icon beside the search field, link to the comments under the buttons */
-h1~.search #helpBtn{flex:none;width:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--link);display:grid;place-items:center}h1~.search #helpBtn:hover{background:var(--soft)}
+.top~.search #helpBtn{flex:none;width:40px;padding:0;border:0;border-radius:8px;background:none;color:var(--link);display:grid;place-items:center}.top~.search #helpBtn:hover{background:var(--soft)}
 .info{display:flex;gap:4px 16px;align-items:flex-start}.info #status{flex:1;min-width:0}.cm{margin-top:7px;font-size:calc(14px + var(--up,0px));color:var(--link);text-underline-offset:3px}
 /* phone: search field and info icon on one row, buttons below */
-@media(max-width:600px){h1~.search{flex-wrap:wrap}h1~.search #q{flex:1 0 calc(100% - 50px)}h1~.search .btn{flex:1;padding:8px 16px}h1~.tools .btn{padding:5px 9px}
-h1~.search #helpBtn{width:44px}.info{flex-direction:column-reverse}.info #status{flex:none;width:100%}.cm{padding:5px 0}}
+@media(max-width:600px){header:has(.top){position:relative}.top~.search{flex-wrap:wrap}.top~.search #q{flex:1 0 calc(100% - 50px)}.top~.search .btn{flex:1;padding:8px 16px}.top~.tools .btn{padding:5px 9px}
+.top~.search #helpBtn{width:44px}.info{flex-direction:column-reverse}.info #status{flex:none;width:100%}.cm{padding:5px 0}}
